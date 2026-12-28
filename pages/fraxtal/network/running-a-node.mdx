@@ -15,11 +15,13 @@ We recommend running a node with no less than the following resources:
 ## Running a Node
 
 1. Clone the [repo](https://github.com/FraxFinance/fraxtal-node).
-2. Copy the relevant file (`.env.testnet.SAMPLE`, `.env.mainnet.SAMPLE`) into a new file without the .SAMPLE suffix: (`.env.testnet`, `.env.mainnet`).
+2. Copy the relevant file (`.env.hoodi-testnet.SAMPLE` for Hoodi testnet, `.env.SAMPLE` for mainnet) into a new file without the `.SAMPLE` suffix (`.env.hoodi-testnet`, `.env`).
 3. Edit the resulting file as needed, such as using your own L1 RPC endpoint.
-4. Run `docker compose -f testnet.docker-compose.yml up`. Confirm you get a response:
+4. Run `docker compose -f hoodi-testnet.docker-compose.yml up` (or `docker compose up` for mainnet). Confirm you get a response:
 
 ```bash
 curl -d '{"id":0,"jsonrpc":"2.0","method":"eth_getBlockByNumber","params":["latest",false]}' \
   -H "Content-Type: application/json" http://127.0.0.1:8545
 ```
+
+If you prefer hosted endpoints instead of operating your own node, you can compare Fraxtal RPC and API providers on https://fraxtal.chain.love/toolbox/apis.
